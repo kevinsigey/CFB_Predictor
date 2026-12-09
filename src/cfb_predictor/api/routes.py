@@ -957,7 +957,7 @@ def _get_playoffs_live(season: int) -> dict:
         # It returns P(first team named as "home") from the two names, so it holds for neutral sites too.
         return kalshi_lines.game_win_probability(a, b, f"{day}T23:59:00-05:00")
 
-    payload = build_cfp_odds(bracket, predict_home, market_game, {})
+    payload = build_cfp_odds(bracket, predict_home, market_game, kalshi_lines.championship_prices(list(bracket["seeds"])))
     payload["generated_at"] = datetime.now(timezone.utc).isoformat()
     payload["model_version"] = models.get("model_version")
     return payload

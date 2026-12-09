@@ -21,6 +21,7 @@ liquidity filter is where that gets decided.
 from __future__ import annotations
 
 import gzip
+import logging
 import json
 import time
 from datetime import datetime, timedelta, timezone
@@ -220,6 +221,28 @@ def game_win_probability(home: str, away: str, kickoff_utc: str, lines_dir: Path
             if pa is not None:
                 return round(1 - pa, 4)
     return None
+
+
+#: The national-champion series (one market per CFP team, "KXNCAAF-27-UGA"). Found via GET /series on 2026-12-09.
+CHAMPION_SERIES = "KXNCAAF"
+
+
+def championship_prices(teams: list[str], session=None) -> dict[str, float]:
+    """{CFBD team: mid price of its open title market}, for `teams` only. A team with no quote, or a quote wider than
+    MAX_SPREAD, is left out (never 0). Any fetch failure returns {}: market prices are context, never a blocker."""
+    try:
+        markets = fetch_series(session or requests.Session(), CHAMPION_SERIES, "open")
+    except Exception as exc:  # fail-open by design
+        logging.getLogger(__name__).info("Kalshi champion prices skipped: %s", exc)
+        return {}
+    wanted = {_norm(t): t for t in teams}
+    out: dict[str, float] = {}
+    for m in markets:
+        team = wanted.get(_norm(m.get("yes_sub_title") or ""))
+        mid = _mid({"yes_bid": _dollars(m.get("yes_bid_dollars")), "yes_ask": _dollars(m.get("yes_ask_dollars"))})
+        if team and mid is not None:
+            out[team] = round(mid, 4)
+    return out
 
 
 def main() -> int:

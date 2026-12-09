@@ -12,6 +12,8 @@ import gzip
 import json
 from datetime import datetime, timezone
 
+import pytest
+
 from cfb_predictor.data import kalshi_lines as kl
 
 GAME = {
@@ -137,3 +139,25 @@ def test_normalize_records_the_size_resting_at_each_sides_ask():
     row = kl.normalize(market, "KXTEST", "2026-11-18T00:00:00+00:00")
     assert (row["yes_ask_size"], row["no_ask_size"]) == (774.3, 1.0)
     assert kl.normalize({"title": "A B: 5+ receptions"}, "KXTEST", "t")["yes_ask_size"] is None
+
+
+CHAMP_MARKETS = [
+    {"ticker": "KXNCAAF-27-UGA", "yes_sub_title": "Georgia", "yes_bid_dollars": "0.4300", "yes_ask_dollars": "0.4500"},
+    {"ticker": "KXNCAAF-27-MIA", "yes_sub_title": "Miami (FL)", "yes_bid_dollars": "0.0700", "yes_ask_dollars": "0.0800"},
+    {"ticker": "KXNCAAF-27-BSU", "yes_sub_title": "Boise St.", "yes_bid_dollars": "0.0200", "yes_ask_dollars": "0.0300"},
+    {"ticker": "KXNCAAF-27-BYU", "yes_sub_title": "BYU", "yes_bid_dollars": "0.0000", "yes_ask_dollars": "0.0100"},
+]
+
+
+def test_championship_prices_maps_names(monkeypatch):
+    monkeypatch.setattr(kl, "fetch_series", lambda s, series, status, *a: CHAMP_MARKETS if series == kl.CHAMPION_SERIES else [])
+    out = kl.championship_prices(["Georgia", "Miami", "Boise State", "BYU", "Utah"], session=object())
+    assert out == {"Georgia": pytest.approx(0.44), "Miami": pytest.approx(0.075), "Boise State": pytest.approx(0.025)}
+
+
+def test_championship_prices_failopen(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("kalshi down")
+
+    monkeypatch.setattr(kl, "fetch_series", boom)
+    assert kl.championship_prices(["Georgia"], session=object()) == {}
