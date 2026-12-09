@@ -21,12 +21,15 @@ def load_bracket(path: Path, fbs_teams: set[str]) -> dict:
     data = json.loads(Path(path).read_text())
     games = sorted(data["games"], key=lambda g: g["round"])
     possible: dict[str, set[str]] = {}  # game id -> teams that can come out of it
+    round_of = {g["id"]: g["round"] for g in games}
+    if len(round_of) != len(games):
+        raise ValueError("duplicate game id in bracket file")
 
     def side(value: str, game: dict) -> set[str]:
         if value.startswith("W:"):
             ref = value[2:]
-            if ref not in possible:
-                raise ValueError(f"game {game['id']}: {value} refers to an unknown or later-round game {ref}")
+            if ref not in possible or round_of[ref] >= game["round"]:
+                raise ValueError(f"game {game['id']}: {value} must refer to a game in an earlier round ({ref})")
             return possible[ref]
         if value not in fbs_teams:
             raise ValueError(f"game {game['id']}: team {value!r} is not a CFBD FBS team name")
@@ -36,12 +39,18 @@ def load_bracket(path: Path, fbs_teams: set[str]) -> dict:
         if g["site"] not in SITES:
             raise ValueError(f"game {g['id']}: site {g['site']!r} not one of {SITES}")
         participants = side(g["a"], g) | side(g["b"], g)
-        if g.get("winner") and g["winner"] not in participants:
-            raise ValueError(f"game {g['id']}: winner {g['winner']!r} cannot play in this game")
+        if g.get("winner"):
+            if any(len(side(v, g)) > 1 for v in (g["a"], g["b"])):
+                raise ValueError(f"game {g['id']}: winner {g['winner']!r} entered while an earlier game is undecided")
+            if g["winner"] not in participants:
+                raise ValueError(f"game {g['id']}: winner {g['winner']!r} cannot play in this game")
         possible[g["id"]] = {g["winner"]} if g.get("winner") else participants
     for team in data["seeds"]:
         if team not in fbs_teams:
             raise ValueError(f"seed list: team {team!r} is not a CFBD FBS team name")
+    in_games = {v for g in games for v in (g["a"], g["b"]) if not v.startswith("W:")}
+    if in_games != set(data["seeds"]):
+        raise ValueError(f"seeds and games disagree: {sorted(in_games ^ set(data['seeds']))}")
     return {**data, "games": games}
 
 

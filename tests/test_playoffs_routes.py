@@ -40,3 +40,10 @@ def test_snapshot_drops_playoffs_when_no_bracket(monkeypatch):
 
     monkeypatch.setattr(ps.routes, "_get_playoffs_live", none)
     assert ps._build_playoffs(2026, {"season": 2026, "playoffs": PAYLOAD}, stale_previous=False) is None
+
+
+def test_public_mode_without_snapshot_payload_is_503_not_live(monkeypatch):
+    monkeypatch.setattr(routes, "PUBLIC_MODE", True)
+    monkeypatch.setattr(routes, "_public_snapshot", lambda: {"season": 2026})
+    monkeypatch.setattr(routes, "_get_playoffs_live", lambda s: (_ for _ in ()).throw(AssertionError("live")))
+    assert TestClient(app).get("/api/playoffs?season=2026").status_code == 503

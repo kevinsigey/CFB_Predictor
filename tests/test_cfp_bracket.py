@@ -54,3 +54,31 @@ def test_winner_from_earlier_game_accepted(tmp_path):
     data["games"][0]["winner"] = "Indiana"
     data["games"][6]["winner"] = "Indiana"  # QF-Peach: Georgia v W:R1-8v9
     assert load_bracket(write(tmp_path, data), FBS)["games"][6]["winner"] == "Indiana"
+
+
+def test_winner_before_feeder_decided_rejected(tmp_path):
+    data = copy.deepcopy(RAW)
+    data["games"][6]["winner"] = "BYU"  # QF-Peach set while R1-8v9 is undecided
+    with pytest.raises(ValueError, match="undecided"):
+        load_bracket(write(tmp_path, data), FBS)
+
+
+def test_duplicate_game_id_rejected(tmp_path):
+    data = copy.deepcopy(RAW)
+    data["games"][1]["id"] = data["games"][0]["id"]
+    with pytest.raises(ValueError, match="duplicate"):
+        load_bracket(write(tmp_path, data), FBS)
+
+
+def test_same_round_reference_rejected(tmp_path):
+    data = copy.deepcopy(RAW)
+    data["games"][5]["b"] = "W:QF-Fiesta"  # QF-Cotton fed by another quarterfinal
+    with pytest.raises(ValueError, match="QF-Fiesta"):
+        load_bracket(write(tmp_path, data), FBS)
+
+
+def test_seeds_and_games_must_match(tmp_path):
+    data = copy.deepcopy(RAW)
+    del data["seeds"]["Iowa"]
+    with pytest.raises(ValueError, match="Iowa"):
+        load_bracket(write(tmp_path, data), FBS)

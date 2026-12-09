@@ -930,9 +930,14 @@ def _get_standings_live(season: int):
 @router.get("/playoffs")
 def get_playoffs(season: int = CURRENT_SEASON):
     if PUBLIC_MODE:
+        # Never live-compute here: the build takes ~2 minutes, far past the frontend's 15 s timeout. The snapshot job
+        # owns it; None in the snapshot means "no bracket this season".
         snap = _public_snapshot()
-        if snap.get("season") == season and snap.get("playoffs"):
+        if snap.get("season") == season and "playoffs" in snap:
+            if snap["playoffs"] is None:
+                raise HTTPException(status_code=404, detail=f"No CFP bracket for {season}")
             return snap["playoffs"]
+        raise HTTPException(status_code=503, detail="Playoff odds are still being built; try again after the next snapshot refresh")
     return _get_playoffs_live(season)
 
 
