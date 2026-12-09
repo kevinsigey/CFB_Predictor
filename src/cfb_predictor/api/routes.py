@@ -927,6 +927,42 @@ def _get_standings_live(season: int):
     return season_projection.project_standings(remaining, current_records, team_conferences, predict_fn)
 
 
+@router.get("/playoffs")
+def get_playoffs(season: int = CURRENT_SEASON):
+    if PUBLIC_MODE:
+        snap = _public_snapshot()
+        if snap.get("season") == season and snap.get("playoffs"):
+            return snap["playoffs"]
+    return _get_playoffs_live(season)
+
+
+def _get_playoffs_live(season: int) -> dict:
+    """CFP round and title odds from the unchanged game model (display only, see
+    docs/superpowers/specs/2026-12-09-playoffs-predictor-design.md). 404 when no bracket file exists for the season."""
+    from ..config import DATA_DIR
+    from ..playoffs.cfp import build_cfp_odds, load_bracket
+
+    path = DATA_DIR / "playoffs" / f"cfp_{season}.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"No CFP bracket for {season}")
+    bracket = load_bracket(path, set(games_data.fetch_fbs_teams(season)["team"]))
+    models = _load_models_cached()
+    history = _load_game_history(season)
+
+    def predict_home(home: str, away: str, day: str) -> float:
+        return _predict_game_from_models(models, home, away, history, gameday=day)["home_win_prob"]
+
+    def market_game(a: str, b: str, day: str) -> float | None:
+        # Kalshi is keyed by the ET game date; end of that day stands in for kickoff (only snapshots before it count).
+        # It returns P(first team named as "home") from the two names, so it holds for neutral sites too.
+        return kalshi_lines.game_win_probability(a, b, f"{day}T23:59:00-05:00")
+
+    payload = build_cfp_odds(bracket, predict_home, market_game, {})
+    payload["generated_at"] = datetime.now(timezone.utc).isoformat()
+    payload["model_version"] = models.get("model_version")
+    return payload
+
+
 @router.get("/power-rankings")
 def get_power_rankings(season: int = CURRENT_SEASON):
     if PUBLIC_MODE:

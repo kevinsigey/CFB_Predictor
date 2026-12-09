@@ -346,6 +346,9 @@ def build_snapshot(previous: dict | None = None) -> dict:
         print(f"  ! skipped power rankings: {exc}")
         power_rankings = previous.get("power_rankings", {}) if not stale_previous and previous.get("season") == season else {}
 
+    print("Building playoff odds...")
+    playoffs = _build_playoffs(season, previous, stale_previous)
+
     print("Building Data Hub tables...")
     try:
         hub_teams = routes._get_hub_teams_live(season)
@@ -373,7 +376,22 @@ def build_snapshot(previous: dict | None = None) -> dict:
         "power_rankings": power_rankings,
         "hub_teams": hub_teams,
         "hub_players": hub_players,
+        "playoffs": playoffs,
     }
+
+
+def _build_playoffs(season: int, previous: dict, stale_previous: bool) -> dict | None:
+    """Playoff odds, or None when the season has no bracket. A failed build keeps last run's same-season payload
+    rather than blanking a working page."""
+    from fastapi import HTTPException
+
+    try:
+        return routes._get_playoffs_live(season)
+    except HTTPException:
+        return None
+    except Exception as exc:
+        print(f"  ! skipped playoffs: {exc}")
+        return previous.get("playoffs") if not stale_previous and previous.get("season") == season else None
 
 
 def _verify_models_current() -> None:

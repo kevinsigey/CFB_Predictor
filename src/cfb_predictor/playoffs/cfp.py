@@ -10,6 +10,9 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Callable
+
+from .bracket import simulate_bracket
 
 SITES = ("a_home", "b_home", "neutral")
 
@@ -40,3 +43,75 @@ def load_bracket(path: Path, fbs_teams: set[str]) -> dict:
         if team not in fbs_teams:
             raise ValueError(f"seed list: team {team!r} is not a CFBD FBS team name")
     return {**data, "games": games}
+
+
+def build_cfp_odds(
+    bracket: dict,
+    predict_home: Callable[[str, str, str], float],
+    market_game: Callable[[str, str, str], float | None],
+    market_title: dict[str, float],
+    n_sims: int = 100_000,
+) -> dict:
+    """Round-by-round and title odds for every team, plus per-game probabilities where both teams are known.
+
+    `predict_home(home, away, date)` is the unchanged game model's P(home wins). A neutral site averages both
+    orientations, which cancels the model's home edge without touching the model; both raw values are kept.
+    """
+    cache: dict[tuple, float] = {}
+
+    def home_p(home: str, away: str, date: str) -> float:
+        key = (home, away, date)
+        if key not in cache:
+            cache[key] = float(predict_home(home, away, date))
+        return cache[key]
+
+    def raw(a: str, b: str, site: str, date: str) -> tuple[float | None, float | None]:
+        a_home = home_p(a, b, date) if site in ("a_home", "neutral") else None
+        b_home = 1 - home_p(b, a, date) if site in ("b_home", "neutral") else None
+        return a_home, b_home
+
+    def p_win(a: str, b: str, site: str, date: str) -> float:
+        vals = [v for v in raw(a, b, site, date) if v is not None]
+        return sum(vals) / len(vals)
+
+    sims = simulate_bracket(bracket["games"], p_win, n_sims=n_sims)
+
+    decided: dict[str, str] = {}
+
+    def known(value: str) -> str | None:
+        return decided.get(value[2:]) if value.startswith("W:") else value
+
+    games = []
+    for g in bracket["games"]:
+        a, b = known(g["a"]), known(g["b"])
+        row = {k: g.get(k) for k in ("id", "round", "date", "site", "bowl", "winner")}
+        row.update(a=a or g["a"], b=b or g["b"], p_a_raw_a_home=None, p_a_raw_b_home=None, p_a=None, market_p_a=None)
+        if a and b:
+            row["p_a_raw_a_home"], row["p_a_raw_b_home"] = raw(a, b, g["site"], g["date"])
+            row["p_a"] = p_win(a, b, g["site"], g["date"])
+            market = market_game(a, b, g["date"])
+            row["market_p_a"] = None if market is None else float(market)
+        if g.get("winner"):
+            decided[g["id"]] = g["winner"]
+        games.append(row)
+
+    teams = [
+        {
+            "team": team,
+            "seed": bracket["seeds"].get(team),
+            "reach": {str(r): p for r, p in odds["reach"].items()},
+            "champion": odds["champion"],
+            "market_champion": market_title.get(team),
+        }
+        for team, odds in sims.items()
+    ]
+    teams.sort(key=lambda t: (-t["champion"], t["seed"] or 99))
+    return {
+        "sport": "cfb",
+        "season": bracket["season"],
+        "source": bracket.get("source"),
+        "rounds": bracket.get("rounds", {}),
+        "n_sims": n_sims,
+        "teams": teams,
+        "games": games,
+    }
