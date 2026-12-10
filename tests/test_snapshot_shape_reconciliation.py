@@ -111,6 +111,7 @@ OFFLINE_BUILDERS = {
     "_get_power_rankings_live": {},
     "_get_hub_teams_live": {},
     "_get_hub_players_live": {},
+    "_get_playoffs_live": None,
 }
 # The per-week live calls. `_get_player_props_live` is the one live probe the
 # signature is allowed to make, and the tests that exercise it override the

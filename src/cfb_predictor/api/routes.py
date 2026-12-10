@@ -404,7 +404,7 @@ def _predict_total(models: dict, home: str, away: str, games_df: pd.DataFrame, g
 def _predict_game_from_models(
     models: dict, home: str, away: str, games_df: pd.DataFrame,
     spread_line: float | None = None, total_line: float | None = None,
-    gameday=None, conference_game=None,
+    gameday=None, conference_game=None, rest_days: tuple[float | None, float | None] | None = None,
 ) -> dict:
     # Whatever blocks the fitted margin/win model was trained on, in the same order it recorded them. `aux` stays
     # None for them: `_assemble` refuses a block with no aux rather than zero-filling it. The TOTAL model has its own
@@ -414,6 +414,10 @@ def _predict_game_from_models(
         home, away, games_df, gameday=gameday, conference_game=conference_game,
         blocks=blocks, aux=None,
     )
+    # Playoff games pass rest measured from the previous bracket game; None keeps the history-based value.
+    for col, days in zip(("home_rest_days", "away_rest_days"), rest_days or ()):
+        if days is not None:
+            feature_row[col] = days
     feature_cols = models["feature_cols"]
     X = feature_row.reindex(feature_cols).fillna(0)
 
@@ -925,6 +929,49 @@ def _get_standings_live(season: int):
         return _predict_game_from_models(models, home, away, history)
 
     return season_projection.project_standings(remaining, current_records, team_conferences, predict_fn)
+
+
+@router.get("/playoffs")
+def get_playoffs(season: int = CURRENT_SEASON):
+    if PUBLIC_MODE:
+        # Never live-compute here: the build takes ~2 minutes, far past the frontend's 15 s timeout. The snapshot job
+        # owns it; None in the snapshot means "no bracket this season".
+        snap = _public_snapshot()
+        if snap.get("season") == season and "playoffs" in snap:
+            if snap["playoffs"] is None:
+                raise HTTPException(status_code=404, detail=f"No CFP bracket for {season}")
+            return snap["playoffs"]
+        raise HTTPException(status_code=503, detail="Playoff odds are still being built; try again after the next snapshot refresh")
+    return _get_playoffs_live(season)
+
+
+def _get_playoffs_live(season: int) -> dict:
+    """CFP round and title odds from the unchanged game model (display only, see
+    docs/superpowers/specs/2026-12-09-playoffs-predictor-design.md). 404 when no bracket file exists for the season."""
+    from ..config import DATA_DIR
+    from ..playoffs.cfp import build_cfp_odds, load_bracket
+
+    path = DATA_DIR / "playoffs" / f"cfp_{season}.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"No CFP bracket for {season}")
+    bracket = load_bracket(path, set(games_data.fetch_fbs_teams(season)["team"]))
+    models = _load_models_cached()
+    history = _load_game_history(season)
+
+    def predict_home(home: str, away: str, day: str, home_prev: str | None, away_prev: str | None) -> float:
+        rest = tuple(None if d is None else (date.fromisoformat(day) - date.fromisoformat(d)).days for d in (home_prev, away_prev))
+        return _predict_game_from_models(models, home, away, history, gameday=day, rest_days=rest)["home_win_prob"]
+
+    def market_game(a: str, b: str, day: str) -> float | None:
+        # Kalshi is keyed by the ET game date. Noon ET on game day is the cutoff: no CFP game kicks off earlier, so an
+        # in-game quote can never show (costs the last few pre-game hours). It returns P(first team named as "home")
+        # from the two names, so it holds for neutral sites too.
+        return kalshi_lines.game_win_probability(a, b, f"{day}T12:00:00-05:00")
+
+    payload = build_cfp_odds(bracket, predict_home, market_game, kalshi_lines.championship_prices(list(bracket["seeds"])))
+    payload["generated_at"] = datetime.now(timezone.utc).isoformat()
+    payload["model_version"] = models.get("model_version")
+    return payload
 
 
 @router.get("/power-rankings")

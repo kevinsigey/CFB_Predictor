@@ -1,0 +1,23 @@
+{
+  "season": 2026,
+  "source": "https://ncaa.com/news/football/article/2026-12-06/college-football-playoff-bracket-schedule-rankings-seeds; bowls/semifinal slots: https://fbschedules.com/college-football-playoff-12-team-bracket-schedule-set-for-2026-27/; first-round games cross-checked against CFBD postseason games 401874295-401874298 (2026-12-09)",
+  "rounds": {"1": "First round", "2": "Quarterfinals", "3": "Semifinals", "4": "Final"},
+  "seeds": {
+    "Georgia": 1, "Utah": 2, "Notre Dame": 3, "Wake Forest": 4,
+    "Texas": 5, "Tennessee": 6, "Miami": 7, "BYU": 8,
+    "Indiana": 9, "Texas Tech": 10, "Iowa": 11, "Boise State": 12
+  },
+  "games": [
+    {"id": "R1-8v9", "round": 1, "a": "BYU", "b": "Indiana", "site": "a_home", "date": "2026-12-18", "bowl": null, "winner": null},
+    {"id": "R1-6v11", "round": 1, "a": "Tennessee", "b": "Iowa", "site": "a_home", "date": "2026-12-19", "bowl": null, "winner": null},
+    {"id": "R1-5v12", "round": 1, "a": "Texas", "b": "Boise State", "site": "a_home", "date": "2026-12-19", "bowl": null, "winner": null},
+    {"id": "R1-7v10", "round": 1, "a": "Miami", "b": "Texas Tech", "site": "a_home", "date": "2026-12-19", "bowl": null, "winner": null},
+    {"id": "QF-Fiesta", "round": 2, "a": "Utah", "b": "W:R1-7v10", "site": "neutral", "date": "2026-12-30", "bowl": "Fiesta Bowl", "winner": null},
+    {"id": "QF-Cotton", "round": 2, "a": "Notre Dame", "b": "W:R1-6v11", "site": "neutral", "date": "2027-01-01", "bowl": "Cotton Bowl", "winner": null},
+    {"id": "QF-Peach", "round": 2, "a": "Georgia", "b": "W:R1-8v9", "site": "neutral", "date": "2027-01-01", "bowl": "Peach Bowl", "winner": null},
+    {"id": "QF-Rose", "round": 2, "a": "Wake Forest", "b": "W:R1-5v12", "site": "neutral", "date": "2027-01-01", "bowl": "Rose Bowl", "winner": null},
+    {"id": "SF-Orange", "round": 3, "a": "W:QF-Peach", "b": "W:QF-Rose", "site": "neutral", "date": "2027-01-14", "bowl": "Orange Bowl", "winner": null},
+    {"id": "SF-Sugar", "round": 3, "a": "W:QF-Fiesta", "b": "W:QF-Cotton", "site": "neutral", "date": "2027-01-15", "bowl": "Sugar Bowl", "winner": null},
+    {"id": "F", "round": 4, "a": "W:SF-Orange", "b": "W:SF-Sugar", "site": "neutral", "date": "2027-01-25", "bowl": "National Championship", "winner": null}
+  ]
+}
