@@ -56,22 +56,38 @@ def load_bracket(path: Path, fbs_teams: set[str]) -> dict:
 
 def build_cfp_odds(
     bracket: dict,
-    predict_home: Callable[[str, str, str], float],
+    predict_home: Callable[[str, str, str, str | None, str | None], float],
     market_game: Callable[[str, str, str], float | None],
     market_title: dict[str, float],
     n_sims: int = 100_000,
 ) -> dict:
     """Round-by-round and title odds for every team, plus per-game probabilities where both teams are known.
 
-    `predict_home(home, away, date)` is the unchanged game model's P(home wins). A neutral site averages both
-    orientations, which cancels the model's home edge without touching the model; both raw values are kept.
+    `predict_home(home, away, date, home_prev, away_prev)` is the unchanged game model's P(home wins); `*_prev` is the
+    date of the team's previous bracket game (None in its first playoff game: loaded history decides its rest, which
+    covers byes). A neutral site averages both orientations, which cancels the model's home edge without touching
+    the model; both raw values are kept.
     """
     cache: dict[tuple, float] = {}
+    by_id = {g["id"]: g for g in bracket["games"]}
+
+    def feeders(value: str) -> set[str]:
+        if not value.startswith("W:"):
+            return {value}
+        g = by_id[value[2:]]
+        return feeders(g["a"]) | feeders(g["b"])
+
+    prev: dict[tuple[str, str], str] = {}  # (team, game date) -> date of the bracket game it came from
+    for g in bracket["games"]:
+        for side in (g["a"], g["b"]):
+            if side.startswith("W:"):
+                for team in feeders(side):
+                    prev[(team, g["date"])] = by_id[side[2:]]["date"]
 
     def home_p(home: str, away: str, date: str) -> float:
         key = (home, away, date)
         if key not in cache:
-            cache[key] = float(predict_home(home, away, date))
+            cache[key] = float(predict_home(home, away, date, prev.get((home, date)), prev.get((away, date))))
         return cache[key]
 
     def raw(a: str, b: str, site: str, date: str) -> tuple[float | None, float | None]:

@@ -404,7 +404,7 @@ def _predict_total(models: dict, home: str, away: str, games_df: pd.DataFrame, g
 def _predict_game_from_models(
     models: dict, home: str, away: str, games_df: pd.DataFrame,
     spread_line: float | None = None, total_line: float | None = None,
-    gameday=None, conference_game=None,
+    gameday=None, conference_game=None, rest_days: tuple[float | None, float | None] | None = None,
 ) -> dict:
     # Whatever blocks the fitted margin/win model was trained on, in the same order it recorded them. `aux` stays
     # None for them: `_assemble` refuses a block with no aux rather than zero-filling it. The TOTAL model has its own
@@ -414,6 +414,10 @@ def _predict_game_from_models(
         home, away, games_df, gameday=gameday, conference_game=conference_game,
         blocks=blocks, aux=None,
     )
+    # Playoff games pass rest measured from the previous bracket game; None keeps the history-based value.
+    for col, days in zip(("home_rest_days", "away_rest_days"), rest_days or ()):
+        if days is not None:
+            feature_row[col] = days
     feature_cols = models["feature_cols"]
     X = feature_row.reindex(feature_cols).fillna(0)
 
@@ -954,8 +958,9 @@ def _get_playoffs_live(season: int) -> dict:
     models = _load_models_cached()
     history = _load_game_history(season)
 
-    def predict_home(home: str, away: str, day: str) -> float:
-        return _predict_game_from_models(models, home, away, history, gameday=day)["home_win_prob"]
+    def predict_home(home: str, away: str, day: str, home_prev: str | None, away_prev: str | None) -> float:
+        rest = tuple(None if d is None else (date.fromisoformat(day) - date.fromisoformat(d)).days for d in (home_prev, away_prev))
+        return _predict_game_from_models(models, home, away, history, gameday=day, rest_days=rest)["home_win_prob"]
 
     def market_game(a: str, b: str, day: str) -> float | None:
         # Kalshi is keyed by the ET game date; end of that day stands in for kickoff (only snapshots before it count).
