@@ -182,7 +182,26 @@ def fetch_schedules(seasons: list[int], force_refresh: bool = False) -> pd.DataF
 
     if not frames:
         return pd.DataFrame(columns=KEEP_COLUMNS)
-    return pd.concat(frames, ignore_index=True).sort_values(["season", "week", "gameday"]).reset_index(drop=True)
+    return _number_bowl_week(pd.concat(frames, ignore_index=True)).sort_values(
+        ["season", "week", "gameday"]
+    ).reset_index(drop=True)
+
+
+def _number_bowl_week(df: pd.DataFrame) -> pd.DataFrame:
+    """CFBD numbers every postseason game week 1, so bowls (late December)
+    landed in the August week-1 slate and made "first week with a game left"
+    answer week 1 all of December. Give them their own week, one past the
+    season's last regular week. A week-1 game dated after October 1 can only be
+    postseason: regular week 1 is late August / early September."""
+    if df.empty:
+        return df
+    df = df.copy()
+    gameday = pd.to_datetime(df["gameday"], utc=True, errors="coerce")
+    cutoff = pd.to_datetime(df["season"].astype(str) + "-10-01", utc=True)
+    bowl = (df["week"] == 1) & (gameday > cutoff)
+    last_regular = df[~bowl].groupby("season")["week"].max()
+    df.loc[bowl, "week"] = df.loc[bowl, "season"].map(last_regular).fillna(0).astype(int) + 1
+    return df
 
 
 def fetch_fbs_teams(season: int, force_refresh: bool = False) -> pd.DataFrame:
