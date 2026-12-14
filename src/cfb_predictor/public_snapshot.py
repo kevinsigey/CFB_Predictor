@@ -82,6 +82,21 @@ def _build_week_matchups(season: int, games: list[dict], previous: dict | None =
     return out
 
 
+def _games_moved(season: int, week: int, previous: dict) -> bool:
+    """A reused week is a verbatim copy, so a game the schedule has since moved
+    to another week stays in it -- e.g. bowls, renumbered from week 1 to the
+    bowl week, kept showing in week 1. Rebuild a copy whose game set no longer
+    matches the schedule. Any failure to read the schedule keeps the copy."""
+    try:
+        from .data import games as games_data
+
+        scheduled = set(games_data.fetch_week_games(season, week)["game_id"].astype(str))
+    except Exception:
+        return False
+    copied = {str(g.get("game_id")) for g in previous.get("games") or []}
+    return bool(scheduled) and copied != scheduled
+
+
 def _build_week(season: int, week: int, previous: dict | None = None) -> dict:
     games = routes._get_games_live(season, week)
     predictions: dict[str, dict] = {}
@@ -255,7 +270,7 @@ def build_snapshot(previous: dict | None = None) -> dict:
     reused: list[str] = []
     for week in range(1, MAX_WEEK + 1):
         key = str(week)
-        if rebuild_from <= week <= rebuild_to or key not in previous_weeks:
+        if rebuild_from <= week <= rebuild_to or key not in previous_weeks or _games_moved(season, week, previous_weeks[key]):
             print(f"  week {week}")
             weeks[key] = _build_week(season, week, previous_weeks.get(key))
         else:
