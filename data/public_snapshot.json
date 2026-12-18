@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:42:08.305918+00:00",
+  "generated_at": "2026-12-18T05:41:50.650031+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -557509,7 +557509,7 @@
       "point_diff": 49.0,
       "projected_wins": 6.6,
       "projected_losses": 6.4,
-      "projected_point_diff": 55.3,
+      "projected_point_diff": 55.4,
       "current_conference_rank": 9,
       "projected_conference_rank": 9,
       "conference_rank_delta": 0
@@ -557674,7 +557674,7 @@
       "point_diff": 77.0,
       "projected_wins": 8.7,
       "projected_losses": 4.3,
-      "projected_point_diff": 83.6,
+      "projected_point_diff": 83.7,
       "current_conference_rank": 4,
       "projected_conference_rank": 3,
       "conference_rank_delta": 1
@@ -558259,7 +558259,7 @@
       "point_diff": 10.0,
       "projected_wins": 6.4,
       "projected_losses": 6.6,
-      "projected_point_diff": 3.7,
+      "projected_point_diff": 3.6,
       "current_conference_rank": 12,
       "projected_conference_rank": 12,
       "conference_rank_delta": 0
@@ -558424,7 +558424,7 @@
       "point_diff": 17.0,
       "projected_wins": 6.3,
       "projected_losses": 6.7,
-      "projected_point_diff": 6.1,
+      "projected_point_diff": 6.0,
       "current_conference_rank": 4,
       "projected_conference_rank": 5,
       "conference_rank_delta": -1
@@ -558529,7 +558529,7 @@
       "point_diff": 95.0,
       "projected_wins": 7.3,
       "projected_losses": 5.7,
-      "projected_point_diff": 88.4,
+      "projected_point_diff": 88.3,
       "current_conference_rank": 2,
       "projected_conference_rank": 2,
       "conference_rank_delta": 0
@@ -558574,7 +558574,7 @@
       "point_diff": 45.0,
       "projected_wins": 8.7,
       "projected_losses": 4.3,
-      "projected_point_diff": 55.9,
+      "projected_point_diff": 56.0,
       "current_conference_rank": 5,
       "projected_conference_rank": 3,
       "conference_rank_delta": 2
@@ -720151,7 +720151,7 @@
           "4": 0.12413
         },
         "champion": 0.03914,
-        "market_champion": 0.085
+        "market_champion": 0.075
       },
       {
         "team": "Indiana",
@@ -720382,7 +720382,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-17T20:42:04.756351+00:00",
+    "generated_at": "2026-12-18T05:41:46.523463+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
