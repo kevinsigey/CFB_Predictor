@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:57:49.731007+00:00",
+  "generated_at": "2026-12-19T23:15:14.064702+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -558474,9 +558474,9 @@
       "projected_wins": 6.3,
       "projected_losses": 6.7,
       "projected_point_diff": 8.8,
-      "current_conference_rank": 4,
+      "current_conference_rank": 5,
       "projected_conference_rank": 4,
-      "conference_rank_delta": 0
+      "conference_rank_delta": 1
     },
     {
       "team": "Delaware",
@@ -558489,9 +558489,9 @@
       "projected_wins": 6.3,
       "projected_losses": 6.7,
       "projected_point_diff": 6.0,
-      "current_conference_rank": 5,
+      "current_conference_rank": 4,
       "projected_conference_rank": 5,
-      "conference_rank_delta": 0
+      "conference_rank_delta": -1
     },
     {
       "team": "Florida International",
@@ -720155,7 +720155,7 @@
           "4": 0.5815
         },
         "champion": 0.41699,
-        "market_champion": 0.485
+        "market_champion": 0.475
       },
       {
         "team": "Notre Dame",
@@ -720239,7 +720239,7 @@
           "4": 0.09829
         },
         "champion": 0.03044,
-        "market_champion": 0.035
+        "market_champion": null
       },
       {
         "team": "Iowa",
@@ -720251,7 +720251,7 @@
           "4": 0.07758
         },
         "champion": 0.02681,
-        "market_champion": null
+        "market_champion": 0.035
       },
       {
         "team": "Texas Tech",
@@ -720446,7 +720446,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-19T19:57:44.887034+00:00",
+    "generated_at": "2026-12-19T23:15:06.872785+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
