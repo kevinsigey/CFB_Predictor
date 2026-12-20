@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:15:14.064702+00:00",
+  "generated_at": "2026-12-20T05:22:53.681845+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -530915,8 +530915,8 @@
           "conference_game": false,
           "neutral_site": false,
           "market_home_win_probability": 0.635,
-          "spread_line": 3.0,
-          "total_line": 36.5
+          "spread_line": null,
+          "total_line": null
         },
         {
           "game_id": "401874297",
@@ -530934,8 +530934,8 @@
           "conference_game": false,
           "neutral_site": false,
           "market_home_win_probability": 0.875,
-          "spread_line": 17.0,
-          "total_line": 51.5
+          "spread_line": null,
+          "total_line": null
         },
         {
           "game_id": "401874298",
@@ -530953,8 +530953,8 @@
           "conference_game": false,
           "neutral_site": false,
           "market_home_win_probability": 0.735,
-          "spread_line": 7.0,
-          "total_line": 62.5
+          "spread_line": null,
+          "total_line": null
         },
         {
           "game_id": "401874407",
@@ -530992,7 +530992,7 @@
           "neutral_site": true,
           "market_home_win_probability": 0.8173,
           "spread_line": 13.0,
-          "total_line": 56.5
+          "total_line": 55.5
         },
         {
           "game_id": "401874409",
@@ -531106,7 +531106,7 @@
           "neutral_site": true,
           "market_home_win_probability": 0.5124,
           "spread_line": 2.5,
-          "total_line": 66.5
+          "total_line": 64.5
         },
         {
           "game_id": "401874414",
@@ -531276,8 +531276,8 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.5323,
-          "spread_line": 3.5,
-          "total_line": 50.5
+          "spread_line": 2.5,
+          "total_line": 49.5
         },
         {
           "game_id": "401915453",
@@ -531333,7 +531333,7 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.5622,
-          "spread_line": 1.5,
+          "spread_line": 2.5,
           "total_line": 51.5
         },
         {
@@ -531352,8 +531352,8 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.5859,
-          "spread_line": 4.5,
-          "total_line": 55.5
+          "spread_line": 3.5,
+          "total_line": 56.5
         },
         {
           "game_id": "401874427",
@@ -531390,8 +531390,8 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.592,
-          "spread_line": 3.5,
-          "total_line": 46.5
+          "spread_line": 2.5,
+          "total_line": 44.5
         },
         {
           "game_id": "401874429",
@@ -531410,7 +531410,7 @@
           "neutral_site": true,
           "market_home_win_probability": 0.4322,
           "spread_line": -2.5,
-          "total_line": 47.5
+          "total_line": 46.5
         },
         {
           "game_id": "401874396",
@@ -531447,8 +531447,8 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.4653,
-          "spread_line": -0.5,
-          "total_line": 59.5
+          "spread_line": -1.5,
+          "total_line": 61.5
         },
         {
           "game_id": "401874431",
@@ -531466,8 +531466,8 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.575,
-          "spread_line": 3.5,
-          "total_line": 42.5
+          "spread_line": 2.5,
+          "total_line": 41.5
         },
         {
           "game_id": "401874432",
@@ -531504,8 +531504,8 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.2412,
-          "spread_line": -6.5,
-          "total_line": 56.5
+          "spread_line": -7.5,
+          "total_line": 55.5
         },
         {
           "game_id": "401923399",
@@ -531542,7 +531542,7 @@
           "conference_game": false,
           "neutral_site": true,
           "market_home_win_probability": 0.705,
-          "spread_line": 6.5,
+          "spread_line": 7.5,
           "total_line": 52.5
         }
       ],
@@ -531616,10 +531616,8 @@
         "401874296": {
           "home_win_prob": 0.6043787234757526,
           "away_win_prob": 0.3956212765242474,
-          "home_cover_prob": 0.5350507349588178,
-          "away_cover_prob": 0.46494926504118217,
-          "over_prob": 0.592302822525825,
-          "under_prob": 0.407697177474175,
+          "home_cover_prob": null,
+          "away_cover_prob": null,
           "predicted_margin": 4.493380187350202,
           "predicted_total": 40.28861413296732,
           "sigma": 16.975533499014745,
@@ -531629,10 +531627,8 @@
         "401874297": {
           "home_win_prob": 0.7793638083612682,
           "away_win_prob": 0.22063619163873183,
-          "home_cover_prob": 0.40850401188479957,
-          "away_cover_prob": 0.5914959881152004,
-          "over_prob": 0.5458889877571258,
-          "under_prob": 0.4541110122428742,
+          "home_cover_prob": null,
+          "away_cover_prob": null,
           "predicted_margin": 13.071948055655433,
           "predicted_total": 53.370698301114494,
           "sigma": 16.975533499014745,
@@ -531642,10 +531638,8 @@
         "401874298": {
           "home_win_prob": 0.6681019206768739,
           "away_win_prob": 0.3318980793231261,
-          "home_cover_prob": 0.5089035888329949,
-          "away_cover_prob": 0.4910964111670051,
-          "over_prob": 0.35535803870030613,
-          "under_prob": 0.6446419612996939,
+          "home_cover_prob": null,
+          "away_cover_prob": null,
           "predicted_margin": 7.378891201370463,
           "predicted_total": 56.48141096012601,
           "sigma": 16.975533499014745,
@@ -531668,8 +531662,8 @@
           "away_win_prob": 0.30746789051361045,
           "home_cover_prob": 0.3963648881001246,
           "away_cover_prob": 0.6036351118998754,
-          "over_prob": 0.5914765257508238,
-          "under_prob": 0.40852347424917623,
+          "over_prob": 0.6152273168941946,
+          "under_prob": 0.38477268310580537,
           "predicted_margin": 8.539381269626602,
           "predicted_total": 60.254083919273036,
           "sigma": 16.975533499014745,
@@ -531746,8 +531740,8 @@
           "away_win_prob": 0.39903905841057363,
           "home_cover_prob": 0.5432259975778391,
           "away_cover_prob": 0.45677400242216093,
-          "over_prob": 0.3931348828107011,
-          "under_prob": 0.6068651171892989,
+          "over_prob": 0.44120768464375437,
+          "under_prob": 0.5587923153562456,
           "predicted_margin": 4.342938473031555,
           "predicted_total": 62.09986358103308,
           "sigma": 16.975533499014745,
@@ -531861,10 +531855,10 @@
         "401874423": {
           "home_win_prob": 0.4659798536233477,
           "away_win_prob": 0.5340201463766523,
-          "home_cover_prob": 0.3853120796404851,
-          "away_cover_prob": 0.6146879203595149,
-          "over_prob": 0.5981388977705789,
-          "under_prob": 0.40186110222942106,
+          "home_cover_prob": 0.4080164999435273,
+          "away_cover_prob": 0.5919835000564727,
+          "over_prob": 0.6217794521707231,
+          "under_prob": 0.37822054782927694,
           "predicted_margin": -1.4493621999697108,
           "predicted_total": 54.53299733005178,
           "sigma": 16.975533499014745,
@@ -531900,8 +531894,8 @@
         "401874425": {
           "home_win_prob": 0.7371352777463278,
           "away_win_prob": 0.2628647222536722,
-          "home_cover_prob": 0.7075275333756245,
-          "away_cover_prob": 0.29247246662437554,
+          "home_cover_prob": 0.6869656938258508,
+          "away_cover_prob": 0.3130343061741492,
           "over_prob": 0.545257184054493,
           "under_prob": 0.45474281594550703,
           "predicted_margin": 10.771629691615264,
@@ -531913,10 +531907,10 @@
         "401874426": {
           "home_win_prob": 0.8741744450529985,
           "away_win_prob": 0.12582555494700154,
-          "home_cover_prob": 0.8109116595878775,
-          "away_cover_prob": 0.18908834041212252,
-          "over_prob": 0.532808977588473,
-          "under_prob": 0.467191022411527,
+          "home_cover_prob": 0.8264345868454435,
+          "away_cover_prob": 0.17356541315455654,
+          "over_prob": 0.5082607068607485,
+          "under_prob": 0.49173929313925147,
           "predicted_margin": 19.45987214016905,
           "predicted_total": 56.83603338444351,
           "sigma": 16.975533499014745,
@@ -531939,10 +531933,10 @@
         "401874428": {
           "home_win_prob": 0.44033804323215653,
           "away_win_prob": 0.5596619567678435,
-          "home_cover_prob": 0.3608112128534958,
-          "away_cover_prob": 0.6391887871465042,
-          "over_prob": 0.618636159420311,
-          "under_prob": 0.381363840579689,
+          "home_cover_prob": 0.38308706540168835,
+          "away_cover_prob": 0.6169129345983116,
+          "over_prob": 0.664636506980919,
+          "under_prob": 0.33536349301908097,
           "predicted_margin": -2.5482348599873825,
           "predicted_total": 51.39901213667991,
           "sigma": 16.975533499014745,
@@ -531954,8 +531948,8 @@
           "away_win_prob": 0.42363946309109357,
           "home_cover_prob": 0.6330198653372332,
           "away_cover_prob": 0.3669801346627668,
-          "over_prob": 0.45331628635737276,
-          "under_prob": 0.5466837136426272,
+          "over_prob": 0.47780544267283487,
+          "under_prob": 0.5221945573271651,
           "predicted_margin": 3.2693429427420053,
           "predicted_total": 45.596756428853794,
           "sigma": 16.975533499014745,
@@ -531978,10 +531972,10 @@
         "401874430": {
           "home_win_prob": 0.7068384354231391,
           "away_win_prob": 0.29316156457686093,
-          "home_cover_prob": 0.7168895901610991,
-          "away_cover_prob": 0.2831104098389009,
-          "over_prob": 0.4617563008135388,
-          "under_prob": 0.5382436991864612,
+          "home_cover_prob": 0.7364811474498468,
+          "away_cover_prob": 0.26351885255015317,
+          "over_prob": 0.4132238753099444,
+          "under_prob": 0.5867761246900556,
           "predicted_margin": 9.237609737017507,
           "predicted_total": 57.94202359488742,
           "sigma": 16.975533499014745,
@@ -531991,10 +531985,10 @@
         "401874431": {
           "home_win_prob": 0.7221379461573462,
           "away_win_prob": 0.27786205384265383,
-          "home_cover_prob": 0.6491495343241576,
-          "away_cover_prob": 0.35085046567584244,
-          "over_prob": 0.7056321780535271,
-          "under_prob": 0.29436782194647293,
+          "home_cover_prob": 0.6707314120317257,
+          "away_cover_prob": 0.3292685879682743,
+          "over_prob": 0.7265107683956807,
+          "under_prob": 0.27348923160431926,
           "predicted_margin": 10.002060503332418,
           "predicted_total": 51.273559684542576,
           "sigma": 16.975533499014745,
@@ -532017,10 +532011,10 @@
         "401874433": {
           "home_win_prob": 0.5674676854021808,
           "away_win_prob": 0.43253231459781916,
-          "home_cover_prob": 0.7098117073535871,
-          "away_cover_prob": 0.2901882926464129,
-          "over_prob": 0.5213003077146083,
-          "under_prob": 0.47869969228539166,
+          "home_cover_prob": 0.7296461094187373,
+          "away_cover_prob": 0.2703538905812627,
+          "over_prob": 0.5457941552677628,
+          "under_prob": 0.45420584473223724,
           "predicted_margin": 2.8846644615459525,
           "predicted_total": 57.36681526715343,
           "sigma": 16.975533499014745,
@@ -532041,8 +532035,8 @@
         "401874395": {
           "home_win_prob": 0.7416999372297364,
           "away_win_prob": 0.2583000627702636,
-          "home_cover_prob": 0.6047614323782635,
-          "away_cover_prob": 0.3952385676217365,
+          "home_cover_prob": 0.5819102425319875,
+          "away_cover_prob": 0.41808975746801247,
           "over_prob": 0.47052184693398735,
           "under_prob": 0.5294781530660126,
           "predicted_margin": 11.010247794490919,
@@ -558293,7 +558287,7 @@
       "point_diff": 114.0,
       "projected_wins": 7.6,
       "projected_losses": 5.4,
-      "projected_point_diff": 116.7,
+      "projected_point_diff": 116.6,
       "current_conference_rank": 10,
       "projected_conference_rank": 10,
       "conference_rank_delta": 0
@@ -558474,9 +558468,9 @@
       "projected_wins": 6.3,
       "projected_losses": 6.7,
       "projected_point_diff": 8.8,
-      "current_conference_rank": 5,
+      "current_conference_rank": 4,
       "projected_conference_rank": 4,
-      "conference_rank_delta": 1
+      "conference_rank_delta": 0
     },
     {
       "team": "Delaware",
@@ -558489,9 +558483,9 @@
       "projected_wins": 6.3,
       "projected_losses": 6.7,
       "projected_point_diff": 6.0,
-      "current_conference_rank": 4,
+      "current_conference_rank": 5,
       "projected_conference_rank": 5,
-      "conference_rank_delta": -1
+      "conference_rank_delta": 0
     },
     {
       "team": "Florida International",
@@ -558608,7 +558602,7 @@
       "point_diff": 146.0,
       "projected_wins": 11.2,
       "projected_losses": 2.8,
-      "projected_point_diff": 131.5,
+      "projected_point_diff": 131.4,
       "current_conference_rank": 1,
       "projected_conference_rank": 1,
       "conference_rank_delta": 0
@@ -558998,7 +558992,7 @@
       "point_diff": 33.0,
       "projected_wins": 6.6,
       "projected_losses": 6.4,
-      "projected_point_diff": 38.1,
+      "projected_point_diff": 38.2,
       "current_conference_rank": 4,
       "projected_conference_rank": 4,
       "conference_rank_delta": 0
@@ -559193,7 +559187,7 @@
       "point_diff": 19.0,
       "projected_wins": 8.4,
       "projected_losses": 4.6,
-      "projected_point_diff": 16.3,
+      "projected_point_diff": 16.4,
       "current_conference_rank": 9,
       "projected_conference_rank": 9,
       "conference_rank_delta": 0
@@ -559313,7 +559307,7 @@
       "point_diff": 179.0,
       "projected_wins": 9.8,
       "projected_losses": 4.2,
-      "projected_point_diff": 193.5,
+      "projected_point_diff": 193.6,
       "current_conference_rank": 2,
       "projected_conference_rank": 1,
       "conference_rank_delta": 1
@@ -559373,7 +559367,7 @@
       "point_diff": 27.0,
       "projected_wins": 7.4,
       "projected_losses": 5.6,
-      "projected_point_diff": 21.9,
+      "projected_point_diff": 21.8,
       "current_conference_rank": 5,
       "projected_conference_rank": 5,
       "conference_rank_delta": 0
@@ -720167,7 +720161,7 @@
           "4": 0.43106
         },
         "champion": 0.20341,
-        "market_champion": 0.205
+        "market_champion": 0.215
       },
       {
         "team": "Wake Forest",
@@ -720215,7 +720209,7 @@
           "4": 0.12413
         },
         "champion": 0.03914,
-        "market_champion": 0.075
+        "market_champion": 0.095
       },
       {
         "team": "Indiana",
@@ -720251,7 +720245,7 @@
           "4": 0.07758
         },
         "champion": 0.02681,
-        "market_champion": 0.035
+        "market_champion": 0.025
       },
       {
         "team": "Texas Tech",
@@ -720263,7 +720257,7 @@
           "4": 0.05678
         },
         "champion": 0.01701,
-        "market_champion": 0.015
+        "market_champion": null
       },
       {
         "team": "BYU",
@@ -720446,7 +720440,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-19T23:15:06.872785+00:00",
+    "generated_at": "2026-12-20T05:22:49.944177+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
