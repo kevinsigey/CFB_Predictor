@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T20:16:36.101474+00:00",
+  "generated_at": "2026-12-20T23:48:57.981659+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -558468,9 +558468,9 @@
       "projected_wins": 6.3,
       "projected_losses": 6.7,
       "projected_point_diff": 8.8,
-      "current_conference_rank": 5,
+      "current_conference_rank": 4,
       "projected_conference_rank": 4,
-      "conference_rank_delta": 1
+      "conference_rank_delta": 0
     },
     {
       "team": "Delaware",
@@ -558483,9 +558483,9 @@
       "projected_wins": 6.3,
       "projected_losses": 6.7,
       "projected_point_diff": 6.0,
-      "current_conference_rank": 4,
+      "current_conference_rank": 5,
       "projected_conference_rank": 5,
-      "conference_rank_delta": -1
+      "conference_rank_delta": 0
     },
     {
       "team": "Florida International",
@@ -720197,7 +720197,7 @@
           "4": 0.10925
         },
         "champion": 0.05086,
-        "market_champion": 0.095
+        "market_champion": 0.105
       },
       {
         "team": "Miami",
@@ -720440,7 +720440,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-20T20:16:30.235244+00:00",
+    "generated_at": "2026-12-20T23:48:49.908492+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
