@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T23:53:51.974662+00:00",
+  "generated_at": "2026-12-27T06:08:52.303167+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -557922,7 +557922,7 @@
       "point_diff": 156.0,
       "projected_wins": 10.5,
       "projected_losses": 2.5,
-      "projected_point_diff": 156.8,
+      "projected_point_diff": 156.9,
       "current_conference_rank": 3,
       "projected_conference_rank": 3,
       "conference_rank_delta": 0
@@ -558012,7 +558012,7 @@
       "point_diff": 18.0,
       "projected_wins": 6.3,
       "projected_losses": 6.7,
-      "projected_point_diff": 7.1,
+      "projected_point_diff": 7.0,
       "current_conference_rank": 9,
       "projected_conference_rank": 9,
       "conference_rank_delta": 0
@@ -558132,7 +558132,7 @@
       "point_diff": 228.0,
       "projected_wins": 11.5,
       "projected_losses": 2.5,
-      "projected_point_diff": 227.2,
+      "projected_point_diff": 227.1,
       "current_conference_rank": 1,
       "projected_conference_rank": 1,
       "conference_rank_delta": 0
@@ -558417,7 +558417,7 @@
       "point_diff": 101.0,
       "projected_wins": 10.7,
       "projected_losses": 3.3,
-      "projected_point_diff": 107.6,
+      "projected_point_diff": 107.7,
       "current_conference_rank": 2,
       "projected_conference_rank": 2,
       "conference_rank_delta": 0
@@ -559182,7 +559182,7 @@
       "point_diff": 175.0,
       "projected_wins": 7.7,
       "projected_losses": 5.3,
-      "projected_point_diff": 185.9,
+      "projected_point_diff": 186.0,
       "current_conference_rank": 10,
       "projected_conference_rank": 10,
       "conference_rank_delta": 0
@@ -559332,7 +559332,7 @@
       "point_diff": 110.0,
       "projected_wins": 9.3,
       "projected_losses": 3.7,
-      "projected_point_diff": 103.4,
+      "projected_point_diff": 103.3,
       "current_conference_rank": 4,
       "projected_conference_rank": 4,
       "conference_rank_delta": 0
@@ -720420,7 +720420,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-26T23:53:42.416843+00:00",
+    "generated_at": "2026-12-27T06:08:44.456896+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
