@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:50:48.135390+00:00",
+  "generated_at": "2026-12-28T07:03:15.102800+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -557554,7 +557554,7 @@
       "point_diff": 43.0,
       "projected_wins": 6.5,
       "projected_losses": 6.5,
-      "projected_point_diff": 41.5,
+      "projected_point_diff": 41.6,
       "current_conference_rank": 11,
       "projected_conference_rank": 10,
       "conference_rank_delta": 1
@@ -557719,7 +557719,7 @@
       "point_diff": 129.0,
       "projected_wins": 8.4,
       "projected_losses": 4.6,
-      "projected_point_diff": 126.2,
+      "projected_point_diff": 126.1,
       "current_conference_rank": 2,
       "projected_conference_rank": 4,
       "conference_rank_delta": -2
@@ -557749,7 +557749,7 @@
       "point_diff": 79.0,
       "projected_wins": 7.5,
       "projected_losses": 5.5,
-      "projected_point_diff": 80.5,
+      "projected_point_diff": 80.4,
       "current_conference_rank": 6,
       "projected_conference_rank": 6,
       "conference_rank_delta": 0
@@ -557974,7 +557974,7 @@
       "point_diff": 36.0,
       "projected_wins": 6.6,
       "projected_losses": 6.4,
-      "projected_point_diff": 41.0,
+      "projected_point_diff": 41.1,
       "current_conference_rank": 8,
       "projected_conference_rank": 7,
       "conference_rank_delta": 1
@@ -558304,7 +558304,7 @@
       "point_diff": -24.0,
       "projected_wins": 6.4,
       "projected_losses": 6.6,
-      "projected_point_diff": -29.0,
+      "projected_point_diff": -29.1,
       "current_conference_rank": 13,
       "projected_conference_rank": 13,
       "conference_rank_delta": 0
@@ -558919,7 +558919,7 @@
       "point_diff": 159.0,
       "projected_wins": 11.2,
       "projected_losses": 2.8,
-      "projected_point_diff": 145.9,
+      "projected_point_diff": 145.8,
       "current_conference_rank": 1,
       "projected_conference_rank": 1,
       "conference_rank_delta": 0
@@ -559054,7 +559054,7 @@
       "point_diff": 159.0,
       "projected_wins": 10.8,
       "projected_losses": 3.2,
-      "projected_point_diff": 172.1,
+      "projected_point_diff": 172.2,
       "current_conference_rank": 3,
       "projected_conference_rank": 2,
       "conference_rank_delta": 1
@@ -559309,7 +559309,7 @@
       "point_diff": 133.0,
       "projected_wins": 9.6,
       "projected_losses": 4.4,
-      "projected_point_diff": 135.8,
+      "projected_point_diff": 135.9,
       "current_conference_rank": 3,
       "projected_conference_rank": 3,
       "conference_rank_delta": 0
@@ -720412,7 +720412,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-27T20:50:44.396111+00:00",
+    "generated_at": "2026-12-28T07:03:09.233868+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
