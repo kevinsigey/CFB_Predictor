@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:20:51.496337+00:00",
+  "generated_at": "2026-12-31T06:58:21.067814+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -557932,7 +557932,7 @@
       "point_diff": 123.0,
       "projected_wins": 9.1,
       "projected_losses": 3.9,
-      "projected_point_diff": 103.6,
+      "projected_point_diff": 103.5,
       "current_conference_rank": 5,
       "projected_conference_rank": 5,
       "conference_rank_delta": 0
@@ -558172,7 +558172,7 @@
       "point_diff": 164.0,
       "projected_wins": 8.9,
       "projected_losses": 4.1,
-      "projected_point_diff": 183.4,
+      "projected_point_diff": 183.5,
       "current_conference_rank": 6,
       "projected_conference_rank": 5,
       "conference_rank_delta": 1
@@ -558442,7 +558442,7 @@
       "point_diff": 17.0,
       "projected_wins": 6.3,
       "projected_losses": 6.7,
-      "projected_point_diff": 6.0,
+      "projected_point_diff": 5.9,
       "current_conference_rank": 5,
       "projected_conference_rank": 5,
       "conference_rank_delta": 0
@@ -558592,7 +558592,7 @@
       "point_diff": 45.0,
       "projected_wins": 8.7,
       "projected_losses": 4.3,
-      "projected_point_diff": 56.0,
+      "projected_point_diff": 56.1,
       "current_conference_rank": 5,
       "projected_conference_rank": 3,
       "conference_rank_delta": 2
@@ -720145,7 +720145,7 @@
           "4": 0.21216
         },
         "champion": 0.06911,
-        "market_champion": 0.055
+        "market_champion": 0.115
       },
       {
         "team": "Texas",
@@ -720169,7 +720169,7 @@
           "4": 0.12413
         },
         "champion": 0.03914,
-        "market_champion": 0.075
+        "market_champion": null
       },
       {
         "team": "Indiana",
@@ -720400,7 +720400,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2026-12-30T22:20:44.053510+00:00",
+    "generated_at": "2026-12-31T06:58:12.745593+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
