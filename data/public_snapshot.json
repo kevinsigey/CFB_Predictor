@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:53:41.702292+00:00",
+  "generated_at": "2027-01-02T15:37:13.073893+00:00",
   "model_version": "ridge@2026-10-23T19:58:18.524592+00:00",
   "season": 2026,
   "current_week": 16,
@@ -531541,28 +531541,9 @@
           "away_division": "fbs",
           "conference_game": false,
           "neutral_site": true,
-          "market_home_win_probability": 0.465,
+          "market_home_win_probability": 0.4703,
           "spread_line": -2.0,
           "total_line": 38.5
-        },
-        {
-          "game_id": "401874433",
-          "season": 2026,
-          "week": 16,
-          "gameday": "2027-01-02T21:00:00+00:00",
-          "home_team": "Louisiana Tech",
-          "away_team": "Memphis",
-          "home_score": null,
-          "away_score": null,
-          "home_conference": "Sun Belt",
-          "away_conference": "American Athletic",
-          "home_division": "fbs",
-          "away_division": "fbs",
-          "conference_game": false,
-          "neutral_site": true,
-          "market_home_win_probability": 0.204,
-          "spread_line": -12.0,
-          "total_line": 54.5
         },
         {
           "game_id": "401874321",
@@ -531582,6 +531563,25 @@
           "market_home_win_probability": null,
           "spread_line": null,
           "total_line": null
+        },
+        {
+          "game_id": "401874433",
+          "season": 2026,
+          "week": 16,
+          "gameday": "2027-01-02T21:00:00+00:00",
+          "home_team": "Louisiana Tech",
+          "away_team": "Memphis",
+          "home_score": null,
+          "away_score": null,
+          "home_conference": "Sun Belt",
+          "away_conference": "American Athletic",
+          "home_division": "fbs",
+          "away_division": "fbs",
+          "conference_game": false,
+          "neutral_site": true,
+          "market_home_win_probability": 0.1692,
+          "spread_line": -12.0,
+          "total_line": 54.5
         },
         {
           "game_id": "401923399",
@@ -531636,7 +531636,7 @@
           "away_division": "fbs",
           "conference_game": false,
           "neutral_site": true,
-          "market_home_win_probability": 0.365,
+          "market_home_win_probability": 0.34,
           "spread_line": null,
           "total_line": null
         }
@@ -532086,6 +532086,17 @@
           "total_sigma": 16.227224426131006,
           "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
         },
+        "401874321": {
+          "home_win_prob": 0.6630108750789572,
+          "away_win_prob": 0.3369891249210428,
+          "home_cover_prob": null,
+          "away_cover_prob": null,
+          "predicted_margin": 7.141511904718746,
+          "predicted_total": 49.68936286681049,
+          "sigma": 16.975533499014745,
+          "total_sigma": 16.227224426131006,
+          "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
+        },
         "401874433": {
           "home_win_prob": 0.5674676854021808,
           "away_win_prob": 0.43253231459781916,
@@ -532095,17 +532106,6 @@
           "under_prob": 0.42988497657058555,
           "predicted_margin": 2.884664461545953,
           "predicted_total": 57.36681526715343,
-          "sigma": 16.975533499014745,
-          "total_sigma": 16.227224426131006,
-          "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
-        },
-        "401874321": {
-          "home_win_prob": 0.6630108750789572,
-          "away_win_prob": 0.3369891249210428,
-          "home_cover_prob": null,
-          "away_cover_prob": null,
-          "predicted_margin": 7.141511904718746,
-          "predicted_total": 49.68936286681049,
           "sigma": 16.975533499014745,
           "total_sigma": 16.227224426131006,
           "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
@@ -535514,18 +535514,6 @@
           "passing_yards": 54.79918670654297
         },
         {
-          "player_id": "5388945",
-          "player_name": "Godson Rufus-Okomhanru",
-          "recent_team": "North Dakota State",
-          "position": "WR",
-          "is_starter": null,
-          "depth_slot": null,
-          "qb_passing_td": null,
-          "anytime_td_prob": 0.14689576625823975,
-          "receiving_yards": 13.330080032348633,
-          "receptions": 1.6648998260498047
-        },
-        {
           "player_id": "5126464",
           "player_name": "Deuce Adams",
           "recent_team": "Wisconsin",
@@ -535536,6 +535524,18 @@
           "anytime_td_prob": 0.1503942757844925,
           "rushing_yards": 12.852461814880371,
           "carries": 4.565134525299072
+        },
+        {
+          "player_id": "5388945",
+          "player_name": "Godson Rufus-Okomhanru",
+          "recent_team": "North Dakota State",
+          "position": "WR",
+          "is_starter": null,
+          "depth_slot": null,
+          "qb_passing_td": null,
+          "anytime_td_prob": 0.14689576625823975,
+          "receiving_yards": 13.330080032348633,
+          "receptions": 1.6648998260498047
         },
         {
           "player_id": "5383005",
@@ -535649,56 +535649,6 @@
             "strength": 0.1897810218978102
           }
         ],
-        "401874433": [
-          {
-            "id": "rush_off_vs_rush_def:home",
-            "attacker": "Louisiana Tech",
-            "defender": "Memphis",
-            "stat": "rushing offence",
-            "foil": "run defence",
-            "attacker_rank": 76,
-            "defender_rank": 120,
-            "n_teams": 138,
-            "toward": "home",
-            "strength": 0.32116788321167883
-          },
-          {
-            "id": "pass_off_vs_pass_def:home",
-            "attacker": "Louisiana Tech",
-            "defender": "Memphis",
-            "stat": "passing offence",
-            "foil": "pass defence",
-            "attacker_rank": 30,
-            "defender_rank": 4,
-            "n_teams": 138,
-            "toward": "away",
-            "strength": 0.1897810218978102
-          },
-          {
-            "id": "pass_off_vs_pass_def:away",
-            "attacker": "Memphis",
-            "defender": "Louisiana Tech",
-            "stat": "passing offence",
-            "foil": "pass defence",
-            "attacker_rank": 15,
-            "defender_rank": 13,
-            "n_teams": 138,
-            "toward": "neutral",
-            "strength": 0.014598540145985401
-          },
-          {
-            "id": "rush_off_vs_rush_def:away",
-            "attacker": "Memphis",
-            "defender": "Louisiana Tech",
-            "stat": "rushing offence",
-            "foil": "run defence",
-            "attacker_rank": 19,
-            "defender_rank": 20,
-            "n_teams": 138,
-            "toward": "neutral",
-            "strength": 0.0072992700729927005
-          }
-        ],
         "401874321": [
           {
             "id": "rush_off_vs_rush_def:away",
@@ -535747,6 +535697,56 @@
             "n_teams": 138,
             "toward": "neutral",
             "strength": 0.029197080291970802
+          }
+        ],
+        "401874433": [
+          {
+            "id": "rush_off_vs_rush_def:home",
+            "attacker": "Louisiana Tech",
+            "defender": "Memphis",
+            "stat": "rushing offence",
+            "foil": "run defence",
+            "attacker_rank": 76,
+            "defender_rank": 120,
+            "n_teams": 138,
+            "toward": "home",
+            "strength": 0.32116788321167883
+          },
+          {
+            "id": "pass_off_vs_pass_def:home",
+            "attacker": "Louisiana Tech",
+            "defender": "Memphis",
+            "stat": "passing offence",
+            "foil": "pass defence",
+            "attacker_rank": 30,
+            "defender_rank": 4,
+            "n_teams": 138,
+            "toward": "away",
+            "strength": 0.1897810218978102
+          },
+          {
+            "id": "pass_off_vs_pass_def:away",
+            "attacker": "Memphis",
+            "defender": "Louisiana Tech",
+            "stat": "passing offence",
+            "foil": "pass defence",
+            "attacker_rank": 15,
+            "defender_rank": 13,
+            "n_teams": 138,
+            "toward": "neutral",
+            "strength": 0.014598540145985401
+          },
+          {
+            "id": "rush_off_vs_rush_def:away",
+            "attacker": "Memphis",
+            "defender": "Louisiana Tech",
+            "stat": "rushing offence",
+            "foil": "run defence",
+            "attacker_rank": 19,
+            "defender_rank": 20,
+            "n_teams": 138,
+            "toward": "neutral",
+            "strength": 0.0072992700729927005
           }
         ],
         "401923399": [
@@ -699941,7 +699941,7 @@
         "market_p_a": null
       }
     ],
-    "generated_at": "2027-01-02T06:53:33.067467+00:00",
+    "generated_at": "2027-01-02T15:37:05.890979+00:00",
     "model_version": "ridge@2026-10-23T19:58:18.524592+00:00"
   }
 }
